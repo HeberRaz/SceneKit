@@ -9,32 +9,31 @@ import SwiftUI
 
 struct ContentView: View {
     // MARK: - Propiedades
-
     var body: some View {
         VStack {
             boton(color: .amarillo)
             boton(color: .azul)
             boton(color: .rojo)
+            boton(color: .morado)
         }
     }
     
     // MARK: - Definición de funciones
     private func accionDeBoton(color: ButtonColor) {
-        switch color {
-        case .amarillo:
-            print("Seleccionó el amarillo")
-        case .azul:
-            print("Seleccionó el azul")
-        case .rojo:
-            print("Seleccionó el rojo")
-        }
+        print("Seleccionó el \(color.rawValue)")
     }
     
     func boton(color: ButtonColor) -> some View {
-        Button(color.rawValue) {
-            accionDeBoton(color: color)
+        ZStack {
+            color.fondo // 1
+            HStack { // 2
+                Image(systemName: "medal")
+                Button(color.rawValue) {
+                    accionDeBoton(color: color)
+                }
+                .foregroundStyle(.black)
+            }
         }
-        .background(color.fondo)
     }
 }
 
@@ -42,15 +41,18 @@ enum ButtonColor: String {
     case amarillo = "Amarillo"
     case azul = "Azul"
     case rojo = "Rojo"
+    case morado = "Morado"
     
     var fondo: Color {
         switch self {
         case .amarillo:
                 .yellow
         case .azul:
-                .blue
+                .cyan
         case .rojo:
                 .red
+        case .morado:
+                .purple
         }
     }
 }
