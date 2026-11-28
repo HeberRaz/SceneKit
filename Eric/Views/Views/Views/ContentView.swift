@@ -27,7 +27,7 @@ struct ContentView: View {
         ZStack {
             color.fondo // 1
             HStack { // 2
-                Image(systemName: "medal")
+                color.icono
                 Button(color.rawValue) {
                     accionDeBoton(color: color)
                 }
@@ -53,6 +53,22 @@ enum ButtonColor: String {
                 .red
         case .morado:
                 .purple
+        }
+    }
+    var icono: Image {
+        switch self {
+        case .amarillo:
+            Image(systemName: "studentdesk")
+            
+        case .azul:
+            Image(systemName: "scribble")
+            
+        case .rojo:
+            Image(systemName: "pencil.tip")
+            
+        case .morado:
+            Image(systemName: "graduationcap")
+            
         }
     }
 }
