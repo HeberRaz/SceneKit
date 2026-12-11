@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     // MARK: - Propiedades
-    private enum constants {
+    private enum Constants {
         static let selector = "Selecciono el "
     }
     var body: some View {
@@ -23,7 +23,7 @@ struct ContentView: View {
     
     // MARK: - Definición de funciones
     private func accionDeBoton(color: ButtonColor) {
-        print("selecciono el \(color.rawValue)")
+        print("\(Constants.selector) \(color.rawValue)")
     }
     
     func boton(color: ButtonColor) -> some View {
