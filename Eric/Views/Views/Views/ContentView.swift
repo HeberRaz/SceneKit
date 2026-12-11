@@ -9,6 +9,9 @@ import SwiftUI
 
 struct ContentView: View {
     // MARK: - Propiedades
+    private enum constants {
+        static let selector = "Selecciono el "
+    }
     var body: some View {
         VStack {
             boton(color: .amarillo)
@@ -20,7 +23,7 @@ struct ContentView: View {
     
     // MARK: - Definición de funciones
     private func accionDeBoton(color: ButtonColor) {
-        print("Seleccionó el \(color.rawValue)")
+        print("selecciono el \(color.rawValue)")
     }
     
     func boton(color: ButtonColor) -> some View {
@@ -28,7 +31,7 @@ struct ContentView: View {
             color.fondo // 1
             HStack { // 2
                 color.icono
-                Button(color.rawValue) {
+                Button(color.rawValue.capitalized) {
                     accionDeBoton(color: color)
                 }
                 .foregroundStyle(.black)
@@ -38,10 +41,15 @@ struct ContentView: View {
 }
 
 enum ButtonColor: String {
-    case amarillo = "Amarillo"
-    case azul = "Azul"
-    case rojo = "Rojo"
-    case morado = "Morado"
+    static let escrtitorio = "studentdesk"
+    static let garabato = "scribble"
+    static let pincel = "pencil.tip"
+    static let titulacion = "graduationcap"
+    
+    case amarillo
+    case azul
+    case rojo
+    case morado
     
     var fondo: Color {
         switch self {
@@ -58,13 +66,13 @@ enum ButtonColor: String {
     var icono: Image {
         switch self {
         case .amarillo:
-            Image(systemName: "studentdesk")
+            Image(systemName: ButtonColor.escrtitorio)
         case .azul:
-            Image(systemName: "scribble")
+            Image(systemName: ButtonColor.garabato)
         case .rojo:
-            Image(systemName: "pencil.tip")
+            Image(systemName: ButtonColor.pincel)
         case .morado:
-            Image(systemName: "graduationcap")
+            Image(systemName: ButtonColor.titulacion)
         }
     }
 }
