@@ -59,16 +59,12 @@ enum ButtonColor: String {
         switch self {
         case .amarillo:
             Image(systemName: "studentdesk")
-            
         case .azul:
             Image(systemName: "scribble")
-            
         case .rojo:
             Image(systemName: "pencil.tip")
-            
         case .morado:
             Image(systemName: "graduationcap")
-            
         }
     }
 }
